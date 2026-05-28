@@ -1,0 +1,51 @@
+﻿<Window x:Class="Obuvnoy_magaz.ManagerWindowOrder"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Obuvnoy_magaz"
+        mc:Ignorable="d"
+        Title="ManagerWindowOrder" Height="450" Width="800">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="73*"/>
+            <RowDefinition Height="361*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Orientation="Horizontal"  HorizontalAlignment="Center" VerticalAlignment="Center">
+            <Button x:Name="BackBtn" Margin="0,0,190,0" Content="Назад" Click="BackBtn_Click"/>
+            <TextBlock Text="Заказы"/>
+        </StackPanel>
+
+        <Border Grid.Row="1">
+            <ScrollViewer>
+                <ItemsControl x:Name="OrdersControl">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Background="AliceBlue" Margin="20">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="430"/>
+                                        <ColumnDefinition Width="150"/>
+                                        <ColumnDefinition Width="170"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <StackPanel Grid.Column="0" Orientation="Vertical">
+                                        <TextBlock Text="{Binding ArticleDisplay}"/>
+                                        <TextBlock Text="{Binding Status.NameStatus}"/>
+                                        <TextBlock Text="{Binding Address.NameAddress}"/>
+                                        <TextBlock Text="{Binding DateOrder, StringFormat=dd.MM.yyyy}"/>
+                                    </StackPanel>
+
+                                    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Grid.Column="2">
+                                        <TextBlock Text="{Binding DateDeliveryOrder, StringFormat=dd.MM.yyyy}"/>
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+        </Border>
+    </Grid>
+</Window>

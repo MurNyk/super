@@ -1,0 +1,57 @@
+﻿<Window x:Class="Obuvnoy_magaz.AdminWindowOrder"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Obuvnoy_magaz"
+        mc:Ignorable="d"
+        Title="AdminWindowOrder" Height="500" Width="840">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="73*"/>
+            <RowDefinition Height="361*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Orientation="Horizontal"  HorizontalAlignment="Center" VerticalAlignment="Center">
+            <Button x:Name="BackBtn" Margin="0,0,190,0" Content="Назад" Click="BackBtn_Click"/>
+            <TextBlock Text="Заказы"/>
+            <Button x:Name="AddBtn" Margin="150,0,0,0" Content="Добавить" Click="AddBtn_Click"/>
+        </StackPanel>
+
+        <Border Grid.Row="1">
+            <ScrollViewer>
+                <ItemsControl x:Name="OrdersControl">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Background="AliceBlue" Margin="20">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="430"/>
+                                        <ColumnDefinition Width="150"/>
+                                        <ColumnDefinition Width="170"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <StackPanel Grid.Column="0" Orientation="Vertical">
+                                        <TextBlock Text="{Binding ArticleDisplay}"/>
+                                        <TextBlock Text="{Binding Status.NameStatus}"/>
+                                        <TextBlock Text="{Binding Address.NameAddress}"/>
+                                        <TextBlock Text="{Binding DateOrder, StringFormat=dd.MM.yyyy}"/>
+                                    </StackPanel>
+
+                                    <StackPanel Orientation="Vertical" Grid.Column="1">
+                                        <Button x:Name="EditBtn" Tag="{Binding}" Content="Редактировать" Width="120" Margin="5" Click="EditBtn_Click"/>
+                                        <Button x:Name="DeleteBtn" Tag="{Binding}" Content="Удалить" Width="120" Margin="5" Click="DeleteBtn_Click"/>
+                                    </StackPanel>
+
+                                    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Grid.Column="2">
+                                        <TextBlock Text="{Binding DateDeliveryOrder, StringFormat=dd.MM.yyyy}"/>
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+        </Border>
+    </Grid>
+</Window>
